@@ -14,13 +14,22 @@ import { DayView } from './views/DayView'
 import { HabitsView } from './views/HabitsView'
 import { GoalsView } from './views/GoalsView'
 import { FinanceView } from './views/FinanceView'
+import { BusinessView } from './views/BusinessView'
+import { JournalView } from './views/JournalView'
+import { ReviewView } from './views/ReviewView'
+import { ProgressView } from './views/ProgressView'
+import { ReportView } from './views/ReportView'
+import { InvoiceView } from './views/InvoiceView'
 import { ThemesView } from './views/ThemesView'
+import { useReminders } from './lib/useReminders'
 
 export const App = () => {
   const data = useData()
   const route = useRoute()
   const ui = useUi()
   const { themeId, font, density, onboarded } = data.settings
+
+  useReminders()
 
   useEffect(() => {
     applyTheme(findTheme(themeId), font, density)
@@ -36,6 +45,12 @@ export const App = () => {
     habits: <HabitsView />,
     goals: <GoalsView month={route.param} />,
     finance: <FinanceView />,
+    business: <BusinessView />,
+    journal: <JournalView date={route.param} />,
+    review: <ReviewView />,
+    progress: <ProgressView />,
+    report: <ReportView year={route.param} />,
+    invoice: <InvoiceView id={route.param} />,
     settings: <ThemesView />,
   }
 

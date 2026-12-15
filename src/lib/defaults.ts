@@ -13,6 +13,11 @@ export const emptyData = (year: number): AppData => ({
   holdings: [],
   debts: [],
   netWorth: [],
+  deals: [],
+  deadlines: [],
+  kpis: [],
+  invoices: [],
+  reviews: {},
   settings: {
     themeId: 'blush-peony',
     font: 'rounded',
@@ -24,5 +29,7 @@ export const emptyData = (year: number): AppData => ({
     setup: 'blank',
     voiceUsed: {},
     csvRules: {},
+    reminders: { enabled: false, time: '09:00', habits: true, deadlines: true },
+    businessName: '',
   },
 })

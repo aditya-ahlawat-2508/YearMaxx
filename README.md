@@ -4,7 +4,7 @@ A year, month, week and day planner with ticking tasks, habits with streaks, a g
 (monthly goals roll up into yearly goals), Finance HQ, and 32 themes. It is an installable
 web app (PWA) and works offline.
 
-**Status: Phase 1 is built.** Everything is stored in the browser (`localStorage`, key
+**Status: Phases 1, 2 and 3 are built** (everything that works without a server). Everything is stored in the browser (`localStorage`, key
 `yearmaxx:v1`). There is no account system, no server and no real payment yet.
 
 ## Run it
@@ -12,7 +12,7 @@ web app (PWA) and works offline.
 ```bash
 npm install
 npm run dev        # http://localhost:5173
-npm test           # 31 unit tests: goal maths, habits, finance, voice parsing, themes
+npm test           # 40 unit tests: goal maths, habits, finance, voice, themes, business, invoices, reviews, XP, calendar, reminders
 npm run build      # production build with service worker and manifest
 ```
 
@@ -23,6 +23,8 @@ npm run build      # production build with service worker and manifest
 - Goals: number, checklist, habit and finance goals; monthly goals feed yearly goals; rings and pace line
 - Finance HQ: transactions, budgets (50/30/20 and zero-based), investments, debts, net worth, CSV import with remembered categories
 - Quick add by typing or voice ("spent 450 on lunch", "remind me to send the invoice on friday")
+- **Phase 2:** Business HQ (deal pipeline, revenue by source, content deadlines, monthly KPIs), journal with daily prompt, weekly and monthly review with a summary written from your numbers, daily reminders, PDF year report, shareable year-in-review image
+- **Phase 3:** XP, levels and badges (worked out from your data), invoices with print-to-PDF, calendar file export (.ics)
 - 32 themes (4 free), 3 font pairs, 2 densities, sample data for three setups, JSON backup and restore
 
 ## Decisions you may want to change
@@ -40,7 +42,9 @@ npm run build      # production build with service worker and manifest
 1. Connect a payment provider and replace the dev-only unlock in `Paywall.tsx`.
 2. Add accounts and sync: `db/schema.sql` is a Postgres schema with row-level security. The app does not use it yet; `src/lib/actions.ts` holds pure functions so a backend can replace `src/lib/store.ts`.
 3. Confirm the ₹99 lifetime price against payment fees and ad cost per sale. Test a higher price too.
-4. Phase 2 (Business HQ, journal, reviews, reminders, PDF export) is not built.
+4. Reminders only appear while the app is open in a tab or window. Email and push when it is closed need accounts and a server.
+5. Not built, because they need accounts and a server: partner or shared mode, and live two-way Google Calendar sync (the .ics file is a one-time export).
+6. Business HQ revenue is tracked separately from Finance HQ on purpose; a won deal does not create an income entry.
 
 ## Layout
 

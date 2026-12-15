@@ -12,7 +12,11 @@ const load = (): AppData => {
     if (!raw) return fresh
     const saved = JSON.parse(raw) as Partial<AppData>
     // Merge so fields added in later versions still exist for old saves.
-    return { ...fresh, ...saved, settings: { ...fresh.settings, ...saved.settings } }
+    return {
+      ...fresh,
+      ...saved,
+      settings: { ...fresh.settings, ...saved.settings, reminders: { ...fresh.settings.reminders, ...saved.settings?.reminders } },
+    }
   } catch {
     return fresh
   }

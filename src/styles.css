@@ -137,3 +137,24 @@ textarea.input { padding: 10px 12px; resize: vertical; }
   .toast { bottom: 150px; }
   .grid-2.wide-left { grid-template-columns: 1fr; }
 }
+
+/* ---------- Business, journal, review, progress, print ---------- */
+.pipeline { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: var(--gap); align-items: start; }
+.stage { gap: 8px; padding: 14px; }
+.deal { display: flex; flex-direction: column; gap: 4px; padding: 10px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface-2); }
+.clamp { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin: 2px 0 12px; }
+.yearcard { width: min(100%, 360px); height: auto; border-radius: 16px; border: 1px solid var(--border); align-self: center; }
+.badges { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.badge { display: flex; flex-direction: column; gap: 2px; padding: 12px; border: 1px dashed var(--border); border-radius: 14px; opacity: .6; }
+.badge.on { opacity: 1; border: 1px solid var(--accent); background: var(--accent-soft); }
+.badge > span[aria-hidden] { font-size: 1.4rem; color: var(--accent); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.paper { overflow-x: auto; background: #fff; color: #222; border: 1px solid var(--border); border-radius: var(--radius); padding: 28px; display: flex; flex-direction: column; gap: 14px; }
+.paper .muted { color: #666; }
+.table { width: 100%; border-collapse: collapse; } .table th, .table td { padding: 6px 8px; border-bottom: 1px solid #ddd; text-align: left; } .table .right, .right { text-align: right; }
+.totals { align-self: flex-end; width: min(100%, 280px); display: flex; flex-direction: column; gap: 4px; }
+@media print {
+  .nav, .fab, .toast, .no-print { display: none !important; }
+  .shell { display: block; } .main { padding: 0; max-width: none; }
+  body { background: #fff; } .paper { border: 0; padding: 0; }
+}

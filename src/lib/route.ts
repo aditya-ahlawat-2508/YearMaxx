@@ -1,7 +1,12 @@
 import { useSyncExternalStore } from 'react'
 
-export type View = 'home' | 'month' | 'week' | 'day' | 'habits' | 'goals' | 'finance' | 'settings'
-const VIEWS: View[] = ['home', 'month', 'week', 'day', 'habits', 'goals', 'finance', 'settings']
+export type View =
+  | 'home' | 'month' | 'week' | 'day' | 'habits' | 'goals' | 'finance'
+  | 'business' | 'journal' | 'review' | 'progress' | 'report' | 'invoice' | 'settings'
+const VIEWS: View[] = [
+  'home', 'month', 'week', 'day', 'habits', 'goals', 'finance',
+  'business', 'journal', 'review', 'progress', 'report', 'invoice', 'settings',
+]
 
 export type Route = { view: View; param: string }
 

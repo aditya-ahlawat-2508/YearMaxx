@@ -1,5 +1,5 @@
 // Pure functions: each takes the app data and returns new data. Easy to test, easy to move to a server later.
-import type { AppData, Account, Debt, GoalType, Holding, MonthlyGoal, Priority, Settings, Task, Txn, YearlyGoal } from './types'
+import type { AppData, Account, Debt, Deal, DealStage, Deadline, GoalType, Holding, Invoice, InvoiceItem, MonthlyGoal, Priority, Review, Settings, Task, Txn, YearlyGoal } from './types'
 import { monthKey } from './dates'
 import { LIMITS } from './plan'
 import { uid } from './format'
@@ -180,3 +180,76 @@ export const applyCapture = (d: AppData, c: Capture, today: string, countAsVoice
 /* ---------- settings ---------- */
 
 export const setSettings = (d: AppData, patch: Partial<Settings>): AppData => ({ ...d, settings: { ...d.settings, ...patch } })
+
+/* ---------- Business HQ ---------- */
+
+export const addDeal = (d: AppData, deal: { brand: string; title: string; value: number; source: string }, today: string): AppData => ({
+  ...d,
+  deals: [...d.deals, { id: uid(), brand: deal.brand.trim(), title: deal.title.trim(), stage: 'lead', value: deal.value, source: deal.source, created: today }],
+})
+
+// Moving a deal to won or lost stamps the close date; moving it back clears it.
+export const moveDeal = (d: AppData, id: string, stage: DealStage, today: string): AppData => ({
+  ...d,
+  deals: d.deals.map((x): Deal => {
+    if (x.id !== id) return x
+    const closed = stage === 'won' || stage === 'lost'
+    return { ...x, stage, closedOn: closed ? today : undefined }
+  }),
+})
+
+export const deleteDeal = (d: AppData, id: string): AppData => ({
+  ...d,
+  deals: d.deals.filter((x) => x.id !== id),
+  deadlines: d.deadlines.map((x) => (x.dealId === id ? { ...x, dealId: undefined } : x)),
+})
+
+export const addDeadline = (d: AppData, dl: { title: string; due: string; dealId?: string }): AppData => ({
+  ...d,
+  deadlines: [...d.deadlines, { id: uid(), title: dl.title.trim(), due: dl.due, done: false, dealId: dl.dealId }],
+})
+
+export const toggleDeadline = (d: AppData, id: string): AppData => ({
+  ...d,
+  deadlines: d.deadlines.map((x): Deadline => (x.id === id ? { ...x, done: !x.done } : x)),
+})
+
+export const deleteDeadline = (d: AppData, id: string): AppData => ({ ...d, deadlines: d.deadlines.filter((x) => x.id !== id) })
+
+export const addKpi = (d: AppData, name: string, target: number): AppData => ({
+  ...d,
+  kpis: [...d.kpis, { id: uid(), name: name.trim(), target, values: {} }],
+})
+
+export const setKpiValue = (d: AppData, id: string, month: string, value: number): AppData => ({
+  ...d,
+  kpis: d.kpis.map((k) => (k.id === id ? { ...k, values: { ...k.values, [month]: value } } : k)),
+})
+
+export const deleteKpi = (d: AppData, id: string): AppData => ({ ...d, kpis: d.kpis.filter((k) => k.id !== id) })
+
+/* ---------- invoices ---------- */
+
+export const addInvoice = (d: AppData, inv: { number: string; client: string; issued: string; due: string; items: InvoiceItem[]; taxPct: number }): AppData => ({
+  ...d,
+  invoices: [...d.invoices, { id: uid(), ...inv, status: 'draft' }],
+})
+
+export const setInvoiceStatus = (d: AppData, id: string, status: Invoice['status'], today: string): AppData => ({
+  ...d,
+  invoices: d.invoices.map((i) => (i.id === id ? { ...i, status, paidOn: status === 'paid' ? today : undefined } : i)),
+})
+
+export const deleteInvoice = (d: AppData, id: string): AppData => ({ ...d, invoices: d.invoices.filter((i) => i.id !== id) })
+
+/* ---------- journal, reviews, reminders ---------- */
+
+export const setReview = (d: AppData, key: string, patch: Review): AppData => ({
+  ...d,
+  reviews: { ...d.reviews, [key]: { ...d.reviews[key], ...patch } },
+})
+
+export const setReminders = (d: AppData, patch: Partial<AppData['settings']['reminders']>): AppData => ({
+  ...d,
+  settings: { ...d.settings, reminders: { ...d.settings.reminders, ...patch } },
+})

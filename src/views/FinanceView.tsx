@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Card, Donut, ProgressBar, Sparkline } from '../components/charts'
+import { Card, Donut, HBars, ProgressBar, Sparkline } from '../components/charts'
 import { getData, setData, useData } from '../lib/store'
 import { addAccount, addDebt, addHolding, addTxn, canAddTxn, deleteDebt, deleteHolding, deleteTxn, importRows, removeBudget, setBudget, updateHolding } from '../lib/actions'
 import { EXPENSE_CATEGORIES, INCOME_SOURCES, accountBalance, allocation, budgetRows, budgetTemplate, guessMapping, holdingsTotals, incomeBySource, monthSummary, monthTxns, netWorth, parseCsv, rowsToImport, spendByCategory, type CsvMapping, type ImportRow } from '../lib/finance'
@@ -14,20 +14,6 @@ const TABS: [Tab, string][] = [['overview', 'Overview'], ['transactions', 'Trans
 const Stat = ({ label, value, sub }: { label: string; value: string; sub?: string }) => (
   <div className="stat"><span className="muted small">{label}</span><strong>{value}</strong>{sub && <span className="muted small">{sub}</span>}</div>
 )
-
-const HBars = ({ rows, fmt }: { rows: { label: string; value: number }[]; fmt: (n: number) => string }) => {
-  const max = Math.max(1, ...rows.map((r) => r.value))
-  return (
-    <ul className="plain">
-      {rows.map((r) => (
-        <li key={r.label}>
-          <div className="row between"><span>{r.label}</span><span className="muted">{fmt(r.value)}</span></div>
-          <ProgressBar value={r.value / max} />
-        </li>
-      ))}
-    </ul>
-  )
-}
 
 export const FinanceView = () => {
   const data = useData()

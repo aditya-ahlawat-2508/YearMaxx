@@ -135,3 +135,18 @@ export const Card = ({ title, action, children, className = '' }: { title?: stri
     {children}
   </section>
 )
+
+// Labelled horizontal bars, scaled to the largest value.
+export const HBars = ({ rows, fmt }: { rows: { label: string; value: number }[]; fmt: (n: number) => string }) => {
+  const max = Math.max(1, ...rows.map((r) => r.value))
+  return (
+    <ul className="plain">
+      {rows.map((r) => (
+        <li key={r.label}>
+          <div className="row between"><span>{r.label}</span><span className="muted">{fmt(r.value)}</span></div>
+          <ProgressBar value={r.value / max} />
+        </li>
+      ))}
+    </ul>
+  )
+}

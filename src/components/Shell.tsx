@@ -10,6 +10,10 @@ const NAV: { view: View; label: string; icon: string }[] = [
   { view: 'habits', label: 'Habits', icon: '↻' },
   { view: 'goals', label: 'Goals', icon: '◆' },
   { view: 'finance', label: 'Finance', icon: '₹' },
+  { view: 'business', label: 'Business', icon: '◈' },
+  { view: 'journal', label: 'Journal', icon: '✎' },
+  { view: 'review', label: 'Review', icon: '⟲' },
+  { view: 'progress', label: 'Progress', icon: '★' },
   { view: 'settings', label: 'Themes', icon: '✦' },
 ]
 

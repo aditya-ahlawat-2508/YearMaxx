@@ -1,4 +1,4 @@
-import type { AppData, Habit, HabitLogs, MonthlyGoal, Task, Txn, YearlyGoal } from './types'
+import type { AppData, Deadline, Deal, Habit, HabitLogs, Kpi, MonthlyGoal, Task, Txn, YearlyGoal } from './types'
 import { addDays, monthKey, todayYmd } from './dates'
 import { emptyData } from './defaults'
 import { budgetTemplate } from './finance'
@@ -108,8 +108,39 @@ export const buildSample = (setup: Setup, today = todayYmd(), year = Number(toda
   txns.push({ id: id('tx'), date: addDays(today, -3), amount: Math.round(cfg.saveTarget * 0.4), kind: 'saving', category: 'Savings', accountId: 'acc-bank', note: 'Savings top-up' })
 
   const income = cfg.income.reduce((s, [, , a]) => s + a, 0)
+
+  // Business HQ sample, only for the setups that earn from clients or content. Names are made up.
+  const works = setup === 'creator' || setup === 'freelancer'
+  const deal = (brand: string, title: string, stage: Deal['stage'], value: number, source: string, closeBack?: number): Deal => ({
+    id: id('deal'), brand, title, stage, value, source, created: addDays(today, -20), closedOn: closeBack === undefined ? undefined : addDays(today, -closeBack),
+  })
+  const deals: Deal[] = works
+    ? [
+        deal('Sample Skincare Co', 'Launch reel', 'negotiating', 25000, 'Brand deal'),
+        deal('Example Studio', 'Monthly retainer', 'talking', 40000, 'Client work'),
+        deal('Demo Foods', 'Story set', 'lead', 8000, 'Brand deal'),
+        deal('Mock Apparel', 'Reel and 3 stories', 'won', 30000, 'Brand deal', 4),
+        deal('Test Agency', 'Landing page', 'won', 15000, 'Client work', 9),
+      ]
+    : []
+  const deadlines: Deadline[] = works
+    ? [
+        { id: id('dl'), title: 'Deliver launch reel draft', due: addDays(today, 2), done: false },
+        { id: id('dl'), title: 'Send retainer proposal', due: addDays(today, -1), done: false },
+      ]
+    : []
+  const kpis: Kpi[] = works
+    ? [
+        { id: id('kpi'), name: 'Reels posted', target: 12, values: { [month]: 4 } },
+        { id: id('kpi'), name: 'New leads', target: 10, values: { [month]: 3 } },
+      ]
+    : []
+
   return {
     ...data,
+    deals,
+    deadlines,
+    kpis,
     habits,
     habitLogs,
     yearlyGoals: yearly,

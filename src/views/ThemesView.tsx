@@ -1,6 +1,7 @@
 import { useRef } from 'react'
 import { Card } from '../components/charts'
 import { ThemePicker } from '../components/ThemePicker'
+import { SettingsExtras } from '../components/SettingsExtras'
 import { FONT_PAIRS, type FontPair } from '../lib/theme'
 import { getData, setData, useData } from '../lib/store'
 import { setSettings } from '../lib/actions'
@@ -85,6 +86,7 @@ export const ThemesView = () => {
           )}
         </Card>
       </div>
+      <SettingsExtras />
       <Card title="Data">
         <p className="muted small">Everything is stored on this device. Export a backup to move it or keep it safe.</p>
         <div className="row wrap">

@@ -73,6 +73,50 @@ export type Debt = { id: string; name: string; balance: number; emi: number; due
 
 export type NetWorthPoint = { month: string; value: number }
 
+/* ---------- Business HQ ---------- */
+
+export type DealStage = 'lead' | 'talking' | 'negotiating' | 'won' | 'lost'
+export type Deal = {
+  id: string
+  brand: string
+  title: string
+  stage: DealStage
+  value: number
+  source: string // Brand deal, Client, Affiliate, Product, Other
+  created: string // YYYY-MM-DD
+  closedOn?: string // set when the deal is won or lost
+}
+
+export type Deadline = { id: string; title: string; due: string; done: boolean; dealId?: string }
+
+// One number tracked per month, such as followers or posts published.
+export type Kpi = { id: string; name: string; target: number; values: Record<string, number> }
+
+export type InvoiceStatus = 'draft' | 'sent' | 'paid'
+export type InvoiceItem = { desc: string; qty: number; rate: number }
+export type Invoice = {
+  id: string
+  number: string
+  client: string
+  issued: string
+  due: string
+  items: InvoiceItem[]
+  taxPct: number
+  status: InvoiceStatus
+  paidOn?: string
+}
+
+// Reflection answers for a week (key 'w:YYYY-MM-DD' of its Monday) or a month (key 'm:YYYY-MM').
+export type Review = { wins?: string; lessons?: string; next?: string }
+
+export type Reminders = {
+  enabled: boolean
+  time: string // HH:MM, local time
+  habits: boolean
+  deadlines: boolean
+  lastFired?: string // YYYY-MM-DD, so a reminder fires once a day
+}
+
 export type Plan = 'free' | 'lifetime'
 
 export type Settings = {
@@ -86,6 +130,8 @@ export type Settings = {
   setup: 'student' | 'creator' | 'freelancer' | 'blank'
   voiceUsed: Record<string, number> // month -> voice captures used
   csvRules: Record<string, string> // keyword -> category, remembered between imports
+  reminders: Reminders
+  businessName: string // shown on invoices
 }
 
 export type AppData = {
@@ -101,5 +147,10 @@ export type AppData = {
   holdings: Holding[]
   debts: Debt[]
   netWorth: NetWorthPoint[]
+  deals: Deal[]
+  deadlines: Deadline[]
+  kpis: Kpi[]
+  invoices: Invoice[]
+  reviews: Record<string, Review>
   settings: Settings
 }
