@@ -7,14 +7,38 @@ web app (PWA) and works offline.
 **Status: Phases 1, 2 and 3 are built** (everything that works without a server). Everything is stored in the browser (`localStorage`, key
 `yearmaxx:v1`). There is no account system, no server and no real payment yet.
 
-## Run it
+## Run it on your computer
+
+You need [Node.js](https://nodejs.org) 20 or newer (check with `node -v`) and git.
 
 ```bash
+# 1. Get the code
+git clone https://github.com/aditya-ahlawat-2508/YearMaxx.git
+cd YearMaxx
+
+# 2. Install dependencies (one time)
 npm install
-npm run dev        # http://localhost:5173
-npm test           # 40 unit tests: goal maths, habits, finance, voice, themes, business, invoices, reviews, XP, calendar, reminders
-npm run build      # production build with service worker and manifest
+
+# 3. Start the app
+npm run dev
 ```
+
+Then open **http://localhost:5173** in your browser. Stop the server with `Ctrl+C`.
+
+Other commands:
+
+```bash
+npm test           # 40 unit tests: goal maths, habits, finance, voice, themes, business, invoices, reviews, XP, calendar, reminders
+npm run build      # type-check and make the production build in dist/
+npm run preview    # serve the production build at http://localhost:4173 (this one can be installed as an app and works offline)
+```
+
+If something goes wrong:
+
+- **Port already in use:** Vite picks the next free port and prints it. Open the address it shows.
+- **`npm install` fails:** update Node.js, delete the `node_modules` folder, and run `npm install` again.
+- **You already cloned it earlier:** run `git pull` inside the folder, then `npm install` again to pick up new packages.
+- **Your data:** it lives in your browser only, so a different browser or a cleared site shows an empty app. Use Themes and settings, then Export backup, to keep a copy.
 
 ## What is in Phase 1
 
