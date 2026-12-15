@@ -9,7 +9,7 @@ web app (PWA) and works offline.
 
 ## Run it on your computer
 
-You need [Node.js](https://nodejs.org) 20 or newer (check with `node -v`) and git.
+You need [Node.js](https://nodejs.org) 22.12 or newer (check with `node -v`) and git. The app itself runs on Node 20.19 or newer, but the tests need 22.12.
 
 ```bash
 # 1. Get the code
